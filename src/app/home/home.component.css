@@ -1,0 +1,19 @@
+.home-card {
+  max-width: 760px;
+  margin: 1rem auto;
+  background: #ffffff;
+  border: 1px solid #d6e2ff;
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 12px 24px rgba(13, 71, 161, 0.08);
+}
+
+.home-card h2 {
+  margin-top: 0;
+  color: #0d47a1;
+}
+
+.home-card p {
+  margin-bottom: 0;
+  color: #23406a;
+}

@@ -1,0 +1,49 @@
+<section class="orders-wrap">
+  <h2>Orders</h2>
+
+  <div class="toolbar">
+    <label>
+      Filter by status
+      <select [(ngModel)]="statusFilter">
+        <option value="ALL">All</option>
+        <option value="P">Pending</option>
+        <option value="S">Shipped</option>
+        <option value="D">Delivered</option>
+      </select>
+    </label>
+
+    <label>
+      Sort orders
+      <select [(ngModel)]="sortBy">
+        <option value="dateDesc">Date (Newest First)</option>
+        <option value="dateAsc">Date (Oldest First)</option>
+        <option value="priceDesc">Price (High to Low)</option>
+        <option value="priceAsc">Price (Low to High)</option>
+      </select>
+    </label>
+  </div>
+
+  <table class="orders-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Order Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of displayedOrders">
+        <td>{{ order.id }}</td>
+        <td>{{ order.productName }}</td>
+        <td>{{ order.price | currency:'INR' }}</td>
+        <td>{{ order.orderDate | date:'mediumDate' }}</td>
+        <td>Status: {{ order.status | orderStatus }}</td>
+      </tr>
+      <tr *ngIf="displayedOrders.length === 0">
+        <td colspan="5" class="empty">No orders found for selected filter.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
